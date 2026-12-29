@@ -188,3 +188,8 @@ const transform = (css, options) => {
 };
 
 export default transform;
+
+// Allow `import transform from "css-to-react-native-transform"` in native ES modules.
+// CommonJS consumers keep using `require("css-to-react-native-transform").default`.
+module.exports = transform;
+module.exports.default = transform;
